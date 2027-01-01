@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DAZIX CAR OS</string>
+    <string name="edition">Futuristic Premium Pink</string>
+    <string name="listener_label">DAZIX music info</string>
+    <string name="home">HOME</string>
+    <string name="music">MUSIC</string>
+    <string name="navigation">NAVIGATION</string>
+    <string name="apps">APPS</string>
+    <string name="settings">SETTINGS</string>
+    <string name="search_apps">Search apps</string>
+    <string name="frequent">FREQUENT</string>
+    <string name="all_apps">ALL APPS</string>
+    <string name="refresh">Refresh</string>
+    <string name="back">Back</string>
+    <string name="previous">Previous track</string>
+    <string name="play_pause">Play or pause</string>
+    <string name="next">Next track</string>
+    <string name="open_music">OPEN MUSIC APP</string>
+    <string name="allow_music_info">SHOW SONG INFO</string>
+    <string name="open_maps">OPEN MAPS</string>
+    <string name="nav_apps">Installed navigation apps</string>
+    <string name="no_nav">No navigation app found. Install Google Maps or another navigation app.</string>
+    <string name="no_results">No apps to show</string>
+</resources>

@@ -1,0 +1,40 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'com.dazix.caros'
+    compileSdk 35          // build-time only; the app still targets API 25
+    buildToolsVersion '35.0.0'
+    defaultConfig {
+        applicationId 'com.dazix.caros'
+        minSdk 25
+        targetSdk 25
+        versionCode 1
+        versionName '1.0.0'
+    }
+    // Optional private key, supplied through environment variables. Nothing secret is
+    // stored here. Without it, Android's automatic debug key signs the APK.
+    signingConfigs {
+        debug {
+            def keystore = System.getenv('DAZIX_KEYSTORE_FILE')
+            if (keystore) {
+                storeFile file(keystore)
+                storePassword System.getenv('DAZIX_KEYSTORE_PASSWORD')
+                keyAlias 'dazix'
+                keyPassword System.getenv('DAZIX_KEYSTORE_PASSWORD')
+            }
+            enableV1Signing true
+            enableV2Signing true
+        }
+    }
+    // Run by CI: flags calls to APIs newer than Android 7.1 (API 25).
+    lint {
+        checkOnly 'NewApi', 'InlinedApi'
+        abortOnError true
+    }
+    compileOptions {
+        encoding 'UTF-8'
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
+// No third-party dependencies and no native code (runs on armeabi-v7a as is).

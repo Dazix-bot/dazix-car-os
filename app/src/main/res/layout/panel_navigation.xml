@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="horizontal" android:visibility="gone" android:baselineAligned="false">
+  <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="4" android:orientation="vertical" android:gravity="center" style="@style/Card" android:layout_marginRight="10dp">
+    <ImageView android:layout_width="120dp" android:layout_height="120dp" android:src="@drawable/ic_map" android:tint="@color/accent" android:contentDescription="@string/navigation" />
+    <TextView android:layout_width="match_parent" android:layout_height="72dp" android:id="@+id/nav_maps" style="@style/PinkButton" android:text="@string/open_maps" android:textSize="20sp" android:layout_margin="20dp" />
+  </LinearLayout>
+  <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="6" android:orientation="vertical" style="@style/Card">
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Label" android:text="@string/nav_apps" />
+    <ScrollView android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginTop="8dp">
+      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/nav_list" android:orientation="vertical" />
+    </ScrollView>
+  </LinearLayout>
+</LinearLayout>

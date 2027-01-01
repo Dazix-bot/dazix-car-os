@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="horizontal" android:baselineAligned="false">
+  <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="11" android:orientation="vertical" android:layout_marginRight="10dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="vertical" android:gravity="center" style="@style/Card">
+      <TextClock android:layout_width="wrap_content" android:layout_height="wrap_content" android:id="@+id/big_time" android:textSize="96sp" android:textColor="@color/text_primary" android:fontFamily="sans-serif-light" android:includeFontPadding="false" android:shadowColor="@color/glow" android:shadowRadius="12" />
+      <TextClock android:layout_width="wrap_content" android:layout_height="wrap_content" android:id="@+id/big_ampm" android:textSize="18sp" android:textColor="@color/accent" android:textStyle="bold" />
+      <TextClock android:layout_width="wrap_content" android:layout_height="wrap_content" android:id="@+id/big_day" android:textSize="22sp" android:textColor="@color/accent_secondary" android:textStyle="bold" />
+      <TextClock android:layout_width="wrap_content" android:layout_height="wrap_content" android:id="@+id/big_date" android:textSize="17sp" android:textColor="@color/text_secondary" />
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="112dp" android:id="@+id/weather_card" android:orientation="horizontal" android:gravity="center_vertical" style="@style/Card" android:layout_marginTop="10dp" android:clickable="true" android:focusable="true">
+      <ImageView android:layout_width="52dp" android:layout_height="52dp" android:id="@+id/weather_icon" android:src="@drawable/ic_w_cloud" android:tint="@color/accent_secondary" android:contentDescription="@string/app_name" />
+      <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="34sp" android:textColor="@color/text_primary" android:id="@+id/weather_temp" android:layout_marginLeft="12dp" />
+      <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:layout_marginLeft="12dp">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="15sp" android:textColor="@color/text_primary" android:id="@+id/weather_condition" android:maxLines="2" android:ellipsize="end" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="12sp" android:textColor="@color/text_secondary" android:id="@+id/weather_place" android:maxLines="2" android:ellipsize="end" />
+      </LinearLayout>
+    </LinearLayout>
+  </LinearLayout>
+
+  <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:id="@+id/music_card" android:layout_weight="11" android:orientation="vertical" android:gravity="center_horizontal" style="@style/Card" android:layout_marginRight="10dp">
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Label" android:text="@string/music" />
+    <ImageView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:id="@+id/music_art" android:scaleType="fitCenter" android:layout_margin="8dp" android:contentDescription="@string/music" />
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="18sp" android:textColor="@color/text_primary" android:id="@+id/music_title" android:gravity="center" android:maxLines="1" android:ellipsize="end" android:textStyle="bold" />
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="14sp" android:textColor="@color/text_secondary" android:id="@+id/music_artist" android:gravity="center" android:maxLines="2" android:ellipsize="end" />
+    <ProgressBar android:layout_width="match_parent" android:layout_height="6dp" android:id="@+id/music_progress" style="?android:attr/progressBarStyleHorizontal" android:progressDrawable="@drawable/progress" android:max="1000" android:layout_marginTop="8dp" android:layout_marginBottom="8dp" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center">
+<ImageButton android:layout_width="56dp" android:layout_height="56dp" android:id="@+id/music_prev" android:src="@drawable/ic_prev" style="@style/ControlButton" android:contentDescription="@string/previous" android:layout_marginLeft="6dp" android:layout_marginRight="6dp" /><ImageButton android:layout_width="64dp" android:layout_height="64dp" android:id="@+id/music_play" android:src="@drawable/ic_play" style="@style/ControlButton" android:contentDescription="@string/play_pause" android:layout_marginLeft="6dp" android:layout_marginRight="6dp" /><ImageButton android:layout_width="56dp" android:layout_height="56dp" android:id="@+id/music_next" android:src="@drawable/ic_next" style="@style/ControlButton" android:contentDescription="@string/next" android:layout_marginLeft="6dp" android:layout_marginRight="6dp" />
+</LinearLayout>
+    <TextView android:layout_width="wrap_content" android:layout_height="38dp" android:id="@+id/music_action" style="@style/PinkButton" android:layout_marginTop="8dp" android:text="@string/open_music" />
+  </LinearLayout>
+
+  <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="9" android:orientation="vertical">
+    <TextView android:layout_width="match_parent" android:layout_height="72dp" android:id="@+id/home_maps" style="@style/PinkButton" android:text="@string/open_maps" android:textSize="18sp" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:id="@+id/home_shortcuts" android:orientation="vertical" android:layout_marginTop="6dp" />
+  </LinearLayout>
+</LinearLayout>

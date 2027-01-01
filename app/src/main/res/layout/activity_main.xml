@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:id="@+id/root" android:orientation="vertical">
+  <include layout="@layout/view_status" />
+  <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:padding="10dp">
+    <include android:id="@+id/panel_home" layout="@layout/panel_dashboard" />
+    <include android:id="@+id/panel_music" layout="@layout/panel_music" />
+    <include android:id="@+id/panel_nav" layout="@layout/panel_navigation" />
+    <include android:id="@+id/panel_apps" layout="@layout/panel_apps" />
+  </FrameLayout>
+  <include layout="@layout/view_dock" />
+</LinearLayout>
