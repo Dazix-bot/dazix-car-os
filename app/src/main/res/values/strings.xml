@@ -22,4 +22,5 @@
     <string name="nav_apps">Installed navigation apps</string>
     <string name="no_nav">No navigation app found. Install Google Maps or another navigation app.</string>
     <string name="no_results">No apps to show</string>
+    <string name="accessibility_service_description">Pintas butang Home dan buka DAZIX Car OS secara automatik.</string>
 </resources>
