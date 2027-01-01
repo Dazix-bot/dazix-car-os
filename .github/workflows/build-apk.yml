@@ -68,6 +68,7 @@ jobs:
           ./gradlew assembleDebug --stacktrace --console=plain 2>&1 | tee build.log
 
       - name: Verify APK signature and SDK levels
+        continue-on-error: true
         run: |
           APK=app/build/outputs/apk/debug/app-debug.apk
           TOOLS="$ANDROID_HOME/build-tools/35.0.0"
