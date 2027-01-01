@@ -22,8 +22,8 @@ android {
                 keyAlias 'dazix'
                 keyPassword System.getenv('DAZIX_KEYSTORE_PASSWORD')
             }
-            enableV1Signing true
-            enableV2Signing true
+            v1SigningEnable true
+            V2SigningEnable true
         }
     }
     // Run by CI: flags calls to APIs newer than Android 7.1 (API 25).
