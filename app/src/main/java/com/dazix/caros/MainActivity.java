@@ -56,6 +56,11 @@ public class MainActivity extends BaseActivity {
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
+        if (!getIntent().getBooleanExtra("skip_welcome", false)) {
+            startActivity(new Intent(this, WelcomeActivity.class));
+            finish();
+            return;
+        }
         setContentView(R.layout.activity_main);
         bindChrome();
         pages[TAB_HOME] = findViewById(R.id.panel_home);
