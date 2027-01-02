@@ -101,7 +101,7 @@ public class MainActivity extends BaseActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        if (lastPausedTime > 0 protected void onDestroy() {protected void onDestroy() { (System.currentTimeMillis() - lastPausedTime) > 30000) {
+        if (lastPausedTime > 0 && (System.currentTimeMillis() - lastPausedTime) > 30000) {
             lastPausedTime = 0;
             startActivity(new Intent(this, WelcomeActivity.class));
             finish();
