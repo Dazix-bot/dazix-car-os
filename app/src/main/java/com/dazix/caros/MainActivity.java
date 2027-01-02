@@ -55,6 +55,22 @@ public class MainActivity extends BaseActivity {
 
     private static boolean welcomeShown = false;
     private static long lastPausedTime = 0;
+    private static long screenOffTime = 0;
+    private final BroadcastReceiver screenReceiver = new BroadcastReceiver() {
+        @Override
+        public void onReceive(Context context, Intent intent) {
+            String action = intent.getAction();
+            if (Intent.ACTION_SCREEN_OFF.equals(action)) {
+                screenOffTime = System.currentTimeMillis();
+            } else if (Intent.ACTION_SCREEN_ON.equals(action)) {
+                if (screenOffTime > 0 && (System.currentTimeMillis() - screenOffTime) > 30000) {
+                    screenOffTime = 0;
+                    startActivity(new Intent(MainActivity.this, WelcomeActivity.class));
+                    finish();
+                }
+            }
+        }
+    };
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
@@ -64,6 +80,10 @@ public class MainActivity extends BaseActivity {
             return;
         }
         setContentView(R.layout.activity_main);
+        IntentFilter sf = new IntentFilter();
+        sf.addAction(Intent.ACTION_SCREEN_OFF);
+        sf.addAction(Intent.ACTION_SCREEN_ON);
+        registerReceiver(screenReceiver, sf);
         bindChrome();
         pages[TAB_HOME] = findViewById(R.id.panel_home);
         pages[TAB_MUSIC] = findViewById(R.id.panel_music);
@@ -101,6 +121,7 @@ public class MainActivity extends BaseActivity {
     @Override
     protected void onDestroy() {
         try { unregisterReceiver(packages); } catch (IllegalArgumentException ignored) {}
+        try { unregisterReceiver(screenReceiver); } catch (IllegalArgumentException ignored) {}
         super.onDestroy();
     }
 
