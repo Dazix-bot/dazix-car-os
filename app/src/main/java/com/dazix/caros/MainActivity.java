@@ -55,6 +55,21 @@ public class MainActivity extends BaseActivity {
 
     private static boolean welcomeShown = false;
     private static long lastPausedTime = 0;
+    private static long lastHeartbeat = System.currentTimeMillis();
+    private final Runnable heartbeatRunnable = new Runnable() {
+        @Override
+        public void run() {
+            long now = System.currentTimeMillis();
+            if (now - lastHeartbeat > 15000) {
+                lastHeartbeat = now;
+                startActivity(new Intent(MainActivity.this, WelcomeActivity.class));
+                finish();
+                return;
+            }
+            lastHeartbeat = now;
+            handler.postDelayed(this, 3000);
+        }
+    };
     private static long screenOffTime = 0;
     private final BroadcastReceiver screenReceiver = new BroadcastReceiver() {
         @Override
@@ -153,6 +168,9 @@ public class MainActivity extends BaseActivity {
             return;
         }
         dashboard.resume();
+        lastHeartbeat = System.currentTimeMillis();
+        handler.removeCallbacks(heartbeatRunnable);
+        handler.postDelayed(heartbeatRunnable, 3000);
         renderMusic();
         handler.removeCallbacks(weatherTick);
         handler.postDelayed(weatherTick, 30 * 60 * 1000);
