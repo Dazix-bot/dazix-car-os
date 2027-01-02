@@ -91,7 +91,7 @@ public class MainActivity extends BaseActivity {
 
     @Override
     protected void onDestroy() {
-        unregisterReceiver(packages);
+        try { unregisterReceiver(packages); } catch (IllegalArgumentException ignored) {}
         super.onDestroy();
     }
 
