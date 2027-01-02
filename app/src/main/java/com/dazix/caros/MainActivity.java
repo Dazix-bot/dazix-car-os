@@ -92,21 +92,11 @@ public class MainActivity extends BaseActivity {
     }
 
     @Override
-    @Override
     protected void onPause() {
         super.onPause();
         lastPausedTime = System.currentTimeMillis();
     }
 
-    @Override
-    protected void onResume() {
-        super.onResume();
-        if (lastPausedTime > 0 && (System.currentTimeMillis() - lastPausedTime) > 30000) {
-            lastPausedTime = 0;
-            startActivity(new Intent(this, WelcomeActivity.class));
-            finish();
-        }
-    }
 
     @Override
     protected void onDestroy() {
@@ -135,6 +125,12 @@ public class MainActivity extends BaseActivity {
     @Override
     protected void onResume() {
         super.onResume();
+        if (lastPausedTime > 0 && (System.currentTimeMillis() - lastPausedTime) > 30000) {
+            lastPausedTime = 0;
+            startActivity(new Intent(this, WelcomeActivity.class));
+            finish();
+            return;
+        }
         dashboard.resume();
         renderMusic();
         handler.removeCallbacks(weatherTick);
