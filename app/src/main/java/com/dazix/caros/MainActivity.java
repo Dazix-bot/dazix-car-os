@@ -56,7 +56,7 @@ public class MainActivity extends BaseActivity {
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
-        if (!getIntent().getBooleanExtra("skip_welcome", false)) {
+        if (!welcomeShown) { welcomeShown = true;
             startActivity(new Intent(this, WelcomeActivity.class));
             finish();
             return;
