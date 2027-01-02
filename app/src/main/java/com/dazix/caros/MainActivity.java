@@ -54,6 +54,7 @@ public class MainActivity extends BaseActivity {
     };
 
     private static boolean welcomeShown = false;
+    private static long lastPausedTime = 0;
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
@@ -88,6 +89,23 @@ public class MainActivity extends BaseActivity {
         navigationList();
         show(getIntent().getIntExtra(EXTRA_TAB,
                 state == null ? TAB_HOME : state.getInt(EXTRA_TAB, TAB_HOME)));
+    }
+
+    @Override
+    @Override
+    protected void onPause() {
+        super.onPause();
+        lastPausedTime = System.currentTimeMillis();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (lastPausedTime > 0 protected void onDestroy() {protected void onDestroy() { (System.currentTimeMillis() - lastPausedTime) > 30000) {
+            lastPausedTime = 0;
+            startActivity(new Intent(this, WelcomeActivity.class));
+            finish();
+        }
     }
 
     @Override
