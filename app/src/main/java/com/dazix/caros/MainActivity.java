@@ -53,7 +53,6 @@ public class MainActivity extends BaseActivity {
         }
     };
 
-    @Override
     private static boolean welcomeShown = false;
     @Override
     protected void onCreate(Bundle state) {
